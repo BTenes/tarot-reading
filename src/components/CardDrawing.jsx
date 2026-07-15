@@ -1,98 +1,114 @@
 import { useMemo, useState } from 'react'
 import { tarotCards } from '../data/tarotCards'
 
-const deckSlots = Array.from({ length: 12 }, (_, index) => index)
-const spreadPositions = ['Past', 'Present', 'Future']
+const spreadCardCounts = {
+  single: 1,
+  three: 3,
+  decision: 2,
+}
 
-function CardDrawing({ question, onComplete }) {
-  const [drawnCards, setDrawnCards] = useState([])
+const spreadLabels = {
+  single: ['Guidance'],
+  three: ['Past', 'Present', 'Future'],
+  decision: ['Path A', 'Path B'],
+}
+
+const deckSlots = Array.from({ length: 9 }, (_, index) => index)
+
+function CardDrawing({ question, spread, onComplete }) {
+  const cardCount = spreadCardCounts[spread] ?? 3
+  const positionLabels = spreadLabels[spread] ?? spreadLabels.three
+  const [selectedCards, setSelectedCards] = useState([])
   const [selectedSlots, setSelectedSlots] = useState([])
 
-  const remainingCards = useMemo(
+  const availableCards = useMemo(
     () =>
       tarotCards.filter(
-        (card) => !drawnCards.some((drawnCard) => drawnCard.name === card.name),
+        (card) => !selectedCards.some((selectedCard) => selectedCard.id === card.id),
       ),
-    [drawnCards],
+    [selectedCards],
   )
 
-  const handleDraw = (slotIndex) => {
-    if (selectedSlots.includes(slotIndex) || drawnCards.length >= 3) {
+  const handleCardSelect = (slotIndex) => {
+    if (selectedSlots.includes(slotIndex) || selectedCards.length >= cardCount) {
       return
     }
 
-    const randomIndex = Math.floor(Math.random() * remainingCards.length)
-    const nextCard = remainingCards[randomIndex]
-    const nextDrawnCards = [...drawnCards, nextCard]
+    const randomIndex = Math.floor(Math.random() * availableCards.length)
+    const nextCard = availableCards[randomIndex]
+    const nextCards = [...selectedCards, nextCard]
 
-    setSelectedSlots([...selectedSlots, slotIndex])
-    setDrawnCards(nextDrawnCards)
+    setSelectedSlots((currentSlots) => [...currentSlots, slotIndex])
+    setSelectedCards(nextCards)
 
-    if (nextDrawnCards.length === 3) {
-      window.setTimeout(() => onComplete(nextDrawnCards), 700)
+    if (nextCards.length === cardCount) {
+      window.setTimeout(() => onComplete(nextCards), 850)
     }
   }
 
   return (
-    <div className="step-view drawing-view">
-      <p className="eyebrow">Draw your spread</p>
-      <h1>Choose three cards</h1>
-      <p className="support-copy">
-        Focus on your question and choose three cards.
-      </p>
+    <section className="card-drawing-page">
+      <p className="step-kicker">Draw your cards</p>
+      <h1>Focus on your question and choose your cards.</h1>
 
-      <blockquote className="question-preview">{question}</blockquote>
+      <blockquote className="draw-question">{question}</blockquote>
 
-      <div className="card-progress" aria-live="polite">
-        <span>{drawnCards.length} / 3 cards selected</span>
-        <div className="mini-progress">
-          <span style={{ width: `${(drawnCards.length / 3) * 100}%` }}></span>
+      <div className="draw-progress" aria-live="polite">
+        <span>
+          {selectedCards.length} / {cardCount} cards selected
+        </span>
+        <div className="draw-progress-track">
+          <span style={{ width: `${(selectedCards.length / cardCount) * 100}%` }} />
         </div>
       </div>
 
-      <div className="spread-labels" aria-label="Three card spread positions">
-        {spreadPositions.map((position, index) => (
-          <div key={position} className="spread-label">
-            <span>{position}</span>
-            <strong>{drawnCards[index]?.name ?? 'Awaiting card'}</strong>
+      <div className="position-row" aria-label="Card positions">
+        {positionLabels.map((label, index) => (
+          <div className="position-card" key={label}>
+            <span>{label}</span>
+            <strong>{selectedCards[index]?.name ?? 'Awaiting card'}</strong>
           </div>
         ))}
       </div>
 
-      <div className="deck-grid">
+      <div className="draw-deck" aria-label="Face-down tarot cards">
         {deckSlots.map((slotIndex) => {
           const selectedOrder = selectedSlots.indexOf(slotIndex)
-          const card = drawnCards[selectedOrder]
+          const card = selectedCards[selectedOrder]
           const isSelected = selectedOrder !== -1
+          const isDisabled = isSelected || selectedCards.length >= cardCount
 
           return (
             <button
-              className={`tarot-card draw-card ${isSelected ? 'is-flipped' : ''}`}
+              className={`draw-card ${isSelected ? 'is-flipped' : ''}`}
               type="button"
               key={slotIndex}
-              onClick={() => handleDraw(slotIndex)}
-              disabled={isSelected || drawnCards.length >= 3}
+              onClick={() => handleCardSelect(slotIndex)}
+              disabled={isDisabled}
               aria-label={
                 isSelected
-                  ? `${spreadPositions[selectedOrder]} card: ${card.name}`
-                  : `Choose card ${slotIndex + 1}`
+                  ? `${positionLabels[selectedOrder]} card: ${card.name}`
+                  : `Draw tarot card ${slotIndex + 1}`
               }
             >
-              <span className="card-inner">
-                <span className="card-face card-back">
-                  <span className="card-star">✦</span>
+              <span className="draw-card-inner">
+                <span className="draw-card-face draw-card-back">
+                  <span>🂠</span>
                 </span>
-                <span className="card-face card-front">
-                  {card && <img src={card.image} alt="" />}
-                  <strong>{card?.name}</strong>
-                  <small>{spreadPositions[selectedOrder]}</small>
+                <span className="draw-card-face draw-card-front">
+                  {card && (
+                    <>
+                      <img src={card.image} alt="" />
+                      <strong>{card.name}</strong>
+                    </>
+                  )}
                 </span>
               </span>
             </button>
           )
         })}
       </div>
-    </div>
+    </section>
   )
 }
 

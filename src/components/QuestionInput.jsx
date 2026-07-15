@@ -1,53 +1,70 @@
 import { useState } from 'react'
 
-function QuestionInput({ onContinue, question }) {
-  const [draftQuestion, setDraftQuestion] = useState(question)
-  const [hasTriedSubmit, setHasTriedSubmit] = useState(false)
-  const isEmpty = draftQuestion.trim().length === 0
+const maxQuestionLength = 200
+
+const exampleQuestions = [
+  'Will I find new opportunities this year?',
+  'What should I focus on in my relationship?',
+  'Should I make this change?',
+]
+
+function QuestionInput({ initialQuestion = '', onContinue }) {
+  const [question, setQuestion] = useState(initialQuestion)
+  const trimmedQuestion = question.trim()
 
   const handleSubmit = (event) => {
     event.preventDefault()
-    setHasTriedSubmit(true)
 
-    if (isEmpty) {
-      return
+    if (trimmedQuestion) {
+      onContinue(trimmedQuestion)
     }
-
-    onContinue(draftQuestion.trim())
   }
 
   return (
-    <form className="step-view question-view" onSubmit={handleSubmit}>
-      <p className="eyebrow">Set your intention</p>
-      <h1>What would you like to ask?</h1>
-      <p className="support-copy">
-        Keep it open-ended, personal, and focused on what you can understand or
-        choose next.
+    <section className="question-page">
+      <p className="step-kicker">Focus your intention</p>
+      <h1>What is on your mind?</h1>
+      <p className="page-subtitle">
+        Take a moment to focus on your question before drawing your cards.
       </p>
 
-      <label className="question-field">
-        <span>Your question</span>
-        <textarea
-          value={draftQuestion}
-          onChange={(event) => setDraftQuestion(event.target.value)}
-          placeholder="Should I change my career?"
-          rows="4"
-        />
-      </label>
+      <form className="question-form" onSubmit={handleSubmit}>
+        <label className="question-field">
+          <span>Your question</span>
+          <textarea
+            value={question}
+            maxLength={maxQuestionLength}
+            onChange={(event) => setQuestion(event.target.value)}
+            placeholder="Ask anything you would like guidance on..."
+            rows="6"
+          />
+        </label>
 
-      {hasTriedSubmit && isEmpty && (
-        <p className="field-error">Enter a question before continuing.</p>
-      )}
+        <div className="question-meta">
+          <span>{question.length} / {maxQuestionLength}</span>
+        </div>
 
-      <div className="example-row" aria-label="Example questions">
-        <span>Will my relationship improve?</span>
-        <span>What should I focus on this month?</span>
-      </div>
+        <div className="example-questions" aria-label="Example questions">
+          {exampleQuestions.map((example) => (
+            <button
+              type="button"
+              key={example}
+              onClick={() => setQuestion(example)}
+            >
+              {example}
+            </button>
+          ))}
+        </div>
 
-      <button className="primary-button" type="submit" disabled={isEmpty}>
-        Continue
-      </button>
-    </form>
+        <button
+          className="primary-button"
+          type="submit"
+          disabled={!trimmedQuestion}
+        >
+          Continue
+        </button>
+      </form>
+    </section>
   )
 }
 

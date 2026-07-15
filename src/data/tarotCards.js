@@ -1,25 +1,25 @@
-const createCardImage = (name, symbol, palette) => {
+const createPlaceholderCard = (name, symbol, colors) => {
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 500">
       <defs>
-        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="${palette[0]}"/>
-          <stop offset="55%" stop-color="${palette[1]}"/>
-          <stop offset="100%" stop-color="${palette[2]}"/>
+        <linearGradient id="card-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="${colors[0]}"/>
+          <stop offset="58%" stop-color="${colors[1]}"/>
+          <stop offset="100%" stop-color="${colors[2]}"/>
         </linearGradient>
-        <radialGradient id="glow" cx="50%" cy="30%" r="60%">
-          <stop offset="0%" stop-color="#fff6c8" stop-opacity="0.72"/>
-          <stop offset="100%" stop-color="#fff6c8" stop-opacity="0"/>
+        <radialGradient id="aura" cx="50%" cy="36%" r="58%">
+          <stop offset="0%" stop-color="#fff4bd" stop-opacity="0.8"/>
+          <stop offset="100%" stop-color="#fff4bd" stop-opacity="0"/>
         </radialGradient>
       </defs>
-      <rect width="320" height="500" rx="28" fill="url(#bg)"/>
-      <rect x="18" y="18" width="284" height="464" rx="20" fill="none" stroke="#f7d37a" stroke-width="5"/>
-      <rect x="34" y="34" width="252" height="432" rx="14" fill="rgba(5, 4, 16, 0.34)" stroke="#fff0b8" stroke-opacity="0.55"/>
-      <circle cx="160" cy="190" r="118" fill="url(#glow)"/>
-      <text x="160" y="224" text-anchor="middle" font-size="96" font-family="Georgia, serif" fill="#fff4bd">${symbol}</text>
-      <path d="M76 332 C116 308 204 308 244 332" fill="none" stroke="#f7d37a" stroke-width="4" stroke-linecap="round"/>
-      <text x="160" y="390" text-anchor="middle" font-size="24" font-family="Georgia, serif" fill="#fff8dc">${name}</text>
-      <text x="160" y="432" text-anchor="middle" font-size="15" letter-spacing="5" font-family="Arial, sans-serif" fill="#f7d37a">TAROT</text>
+      <rect width="320" height="500" rx="30" fill="url(#card-bg)"/>
+      <rect x="18" y="18" width="284" height="464" rx="22" fill="none" stroke="#d4af37" stroke-width="5"/>
+      <rect x="38" y="38" width="244" height="424" rx="18" fill="rgba(11, 7, 24, 0.34)" stroke="#fff0b8" stroke-opacity="0.46"/>
+      <circle cx="160" cy="190" r="120" fill="url(#aura)"/>
+      <text x="160" y="226" text-anchor="middle" font-size="96" font-family="Georgia, serif" fill="#fff7d6">${symbol}</text>
+      <path d="M72 330 C116 300 204 300 248 330" fill="none" stroke="#d4af37" stroke-width="4" stroke-linecap="round"/>
+      <text x="160" y="390" text-anchor="middle" font-size="24" font-family="Georgia, serif" fill="#fff7d6">${name}</text>
+      <text x="160" y="430" text-anchor="middle" font-size="14" letter-spacing="6" font-family="Arial, sans-serif" fill="#d4af37">TAROT</text>
     </svg>
   `
 
@@ -28,63 +28,73 @@ const createCardImage = (name, symbol, palette) => {
 
 export const tarotCards = [
   {
+    id: 1,
     name: 'The Fool',
-    meaning: 'New beginnings, fresh courage, and the invitation to trust the path ahead.',
-    image: createCardImage('The Fool', '☀', ['#2b1055', '#6b2bbf', '#d9a441']),
+    meaning: 'New beginnings, opportunities, and exploration.',
+    keywords: ['new start', 'freedom', 'adventure'],
+    image: createPlaceholderCard('The Fool', '☀', ['#241047', '#6d28d9', '#d4af37']),
   },
   {
+    id: 2,
     name: 'The Magician',
-    meaning: 'Focused intention, skillful action, and the power to turn ideas into form.',
-    image: createCardImage('The Magician', '✦', ['#14213d', '#6d28d9', '#c084fc']),
+    meaning: 'Focused intention, confidence, and the power to create change.',
+    keywords: ['manifestation', 'skill', 'action'],
+    image: createPlaceholderCard('The Magician', '✦', ['#111827', '#4c1d95', '#c084fc']),
   },
   {
+    id: 3,
     name: 'The High Priestess',
-    meaning: 'Inner wisdom, hidden knowledge, and listening closely to your intuition.',
-    image: createCardImage('High Priestess', '☾', ['#0f172a', '#334155', '#a78bfa']),
+    meaning: 'Intuition, mystery, and wisdom beneath the surface.',
+    keywords: ['intuition', 'secrets', 'inner voice'],
+    image: createPlaceholderCard('High Priestess', '☾', ['#0f172a', '#334155', '#a78bfa']),
   },
   {
+    id: 4,
     name: 'The Empress',
-    meaning: 'Growth, care, creativity, and allowing something meaningful to flourish.',
-    image: createCardImage('The Empress', '✿', ['#2f1b45', '#7c3aed', '#e9c46a']),
+    meaning: 'Creativity, care, abundance, and natural growth.',
+    keywords: ['nurturing', 'growth', 'beauty'],
+    image: createPlaceholderCard('The Empress', '✿', ['#2f1b45', '#7c3aed', '#e9c46a']),
   },
   {
+    id: 5,
     name: 'The Emperor',
-    meaning: 'Structure, boundaries, leadership, and choosing a stable foundation.',
-    image: createCardImage('The Emperor', '♜', ['#1f2937', '#7f1d1d', '#f59e0b']),
+    meaning: 'Structure, stability, leadership, and clear boundaries.',
+    keywords: ['authority', 'foundation', 'discipline'],
+    image: createPlaceholderCard('The Emperor', '♜', ['#1f2937', '#7f1d1d', '#f59e0b']),
   },
   {
+    id: 6,
     name: 'The Lovers',
-    meaning: 'Connection, alignment, choices, and honoring what your heart knows.',
-    image: createCardImage('The Lovers', '♡', ['#311443', '#9333ea', '#f0abfc']),
+    meaning: 'Connection, alignment, choice, and meaningful partnership.',
+    keywords: ['love', 'choice', 'harmony'],
+    image: createPlaceholderCard('The Lovers', '♡', ['#311443', '#9333ea', '#f0abfc']),
   },
   {
+    id: 7,
     name: 'The Chariot',
-    meaning: 'Momentum, discipline, and moving forward by bringing your will into focus.',
-    image: createCardImage('The Chariot', '◆', ['#111827', '#3730a3', '#facc15']),
+    meaning: 'Momentum, discipline, and moving forward with purpose.',
+    keywords: ['willpower', 'drive', 'victory'],
+    image: createPlaceholderCard('The Chariot', '◆', ['#111827', '#3730a3', '#facc15']),
   },
   {
+    id: 8,
     name: 'Strength',
-    meaning: 'Patience, compassion, quiet confidence, and courage without force.',
-    image: createCardImage('Strength', '∞', ['#291334', '#be185d', '#fbbf24']),
+    meaning: 'Courage, patience, compassion, and steady inner power.',
+    keywords: ['courage', 'patience', 'heart'],
+    image: createPlaceholderCard('Strength', '∞', ['#291334', '#be185d', '#fbbf24']),
   },
   {
+    id: 9,
     name: 'The Hermit',
-    meaning: 'Reflection, solitude, and finding a guiding light through honest attention.',
-    image: createCardImage('The Hermit', '✺', ['#0b1120', '#365314', '#d9f99d']),
+    meaning: 'Reflection, solitude, guidance, and searching for truth.',
+    keywords: ['reflection', 'wisdom', 'solitude'],
+    image: createPlaceholderCard('The Hermit', '✺', ['#0b1120', '#365314', '#d9f99d']),
   },
   {
-    name: 'Wheel of Fortune',
-    meaning: 'Change, timing, and a turning point that asks you to adapt.',
-    image: createCardImage('Wheel', '◎', ['#1e1b4b', '#7c2d12', '#fde68a']),
-  },
-  {
-    name: 'Justice',
-    meaning: 'Truth, accountability, balance, and the consequences of clear choices.',
-    image: createCardImage('Justice', '⚖', ['#111827', '#0f766e', '#f5d06f']),
-  },
-  {
+    id: 10,
     name: 'The Star',
-    meaning: 'Hope, renewal, healing, and a reminder that the future still has light.',
-    image: createCardImage('The Star', '✧', ['#172554', '#2563eb', '#bae6fd']),
+    meaning: 'Hope, renewal, healing, and trust in what comes next.',
+    keywords: ['hope', 'healing', 'renewal'],
+    image: createPlaceholderCard('The Star', '✧', ['#172554', '#2563eb', '#bae6fd']),
   },
 ]
